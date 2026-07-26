@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration & Booking</title>
+    <!-- Bootstrap နှင့် FontAwesome CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- CSS ချိတ်ဆက်မှု -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOP NAVBAR (မူရင်း အမည်းရောင်/အပြာရောင် Theme အတိုင်း သေချာသတ်မှတ်ပေးထားပါတယ်) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" style="background-color: #1b365d !important;">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-white" href="#">
+                <i class="fa-solid fa-hotel me-2"></i> HMS Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-link text-white-50">Hostel Application Wizard</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mb-5">
+        
+        <!-- STEP 0 - STUDENT INFORMATION FORM -->
+        <div id="step-student-info" class="step-section active">
+            <div class="card shadow-sm p-4 bg-white rounded">
+                <h4 class="fw-bold text-dark mb-4 border-bottom pb-2">
+                    <i class="fa-solid fa-user-graduate me-2 text-primary"></i>Student Information Registration
+                </h4>
+                <form id="student-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Student Number / Roll No</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Full Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Gender</label>
+                            <select class="form-select" required>
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Faculty / Department</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Major</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Phone Number</label>
+                            <input type="tel" class="form-control"  required>
+                        </div>
+                        <!-- ပြန်ထည့်ပေးထားသော Profile ပုံထည့်ရမည့်နေရာ -->
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Student Profile Picture</label>
+                            <input type="file" class="form-control" accept="image/*" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Current Address</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary px-4 py-2">
+                            Next: Select Hostel <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- STEP 1 - SELECT HOSTEL (အဆောင်ရွေးချယ်ခြင်း - အဆင့်ပြီးရင် မျက်နှာပြင်မှာ ကွယ်သွားပါမယ်) -->
+        <div id="step-hostel-select" class="step-section">
+            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                <i class="fa-solid fa-circle-check me-2 fs-5"></i>
+                <div class="fw-bold">
+                    Student Registration Successful! Please select your hostel below.
+                </div>
+            </div>s
+            <h3 class="fw-bold text-dark mb-4 border-bottom pb-2">
+                <i class="fa-solid fa-building me-2 text-primary"></i>Step 1: Select Your Hostel
+            </h3>
+            <p class="text-muted">ကျေးဇူးပြု၍ သင်တည်းခိုလိုသော အဆောင်ကို ရွေးချယ်ပေးပါဦး။</p>
+            
+            <div class="row g-4 mb-4">
+                <!-- Hostel A -->
+                <div class="col-md-3">
+                    <div class="card hostel-card p-3 shadow-sm text-center" data-hostel-name="Hostel A (Boys)">
+                        <div class="card-body">
+                            <i class="fa-solid fa-building-user fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Hostel A</h5>
+                            <p class="text-muted small">Boys Only</p>
+                            <button type="button" class="btn btn-sm btn-outline-primary w-100">Select This</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hostel B -->
+                <div class="col-md-3">
+                    <div class="card hostel-card p-3 shadow-sm text-center" data-hostel-name="Hostel B (Girls)">
+                        <div class="card-body">
+                            <i class="fa-solid fa-building-user fa-3x text-danger mb-3"></i>
+                            <h5 class="fw-bold">Hostel B</h5>
+                            <p class="text-muted small">Girls Only</p>
+                            <button type="button" class="btn btn-sm btn-outline-primary w-100">Select This</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hostel C -->
+                <div class="col-md-3">
+                    <div class="card hostel-card p-3 shadow-sm text-center" data-hostel-name="Hostel C (International)">
+                        <div class="card-body">
+                            <i class="fa-solid fa-hotel fa-3x text-success mb-3"></i>
+                            <h5 class="fw-bold">Hostel C</h5>
+                            <p class="text-muted small">Mixed AC</p>
+                            <button type="button" class="btn btn-sm btn-outline-primary w-100">Select This</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hostel D -->
+                <div class="col-md-3">
+                    <div class="card hostel-card p-3 shadow-sm text-center" data-hostel-name="Hostel D (Premium)">
+                        <div class="card-body">
+                            <i class="fa-solid fa-gopuram fa-3x text-warning mb-3"></i>
+                            <h5 class="fw-bold">Hostel D</h5>
+                            <p class="text-muted small">Single Bed</p>
+                            <button type="button" class="btn btn-sm btn-outline-primary w-100">Select This</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 - SELECT YOUR PREFERRED ROOM (အဆောင်ရွေးပြီးမှ နောက် Step မှာ သီးသန့် ပေါ်လာမည့်အပိုင်း) -->
+        <div id="step-room-select" class="step-section">
+            <h3 class="fw-bold text-dark mb-4 border-bottom pb-2">
+                <i class="fa-solid fa-bed me-2 text-primary"></i>Step 2: Available Rooms in <span id="selected-hostel-title" class="text-primary"></span>
+            </h3>
+            <button type="button" id="btn-back-to-hostel" class="btn btn-outline-secondary btn-sm fw-bold">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Back to Hostel Selection
+            </button>
+            
+            <div class="row g-4 mb-4 mt-2">
+                <div class="col-md-4">
+                    <div class="card room-card p-3 shadow-sm" data-room-no="Room 101" data-room-fee="50,000 MMK">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">Room 101</h5>
+                            <p class="card-text mb-1">Capacity: 2/4 Beds Occupied</p>
+                            <p class="card-text fw-bold text-success">Fee: 50,000 MMK/Month</p>
+                            <span class="badge bg-success mb-3">Available</span>
+                            <button type="button" class="btn btn-outline-primary w-100 btn-select-room">Book Available Room</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card room-card p-3 shadow-sm" data-room-no="Room 202" data-room-fee="70,000 MMK">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">Room 202</h5>
+                            <p class="card-text mb-1">Capacity: 0/2 Beds Occupied</p>
+                            <p class="card-text fw-bold text-success">Fee: 70,000 MMK/Month</p>
+                            <span class="badge bg-success mb-3">Available</span>
+                            <button type="button" class="btn btn-outline-primary w-100 btn-select-room">Book Available Room</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3 - FILL BOOKING INFORMATION (မင်းရဲ့ အစိမ်းရောင် Outline မူရင်းဒီဇိုင်းအတိုင်းပါပဲ) -->
+            <div id="step-booking-info" class="card custom-booking-box p-4 mt-5">
+                <h5 class="fw-bold text-dark mb-4">
+                    <i class="fa-solid fa-clipboard-list me-2 text-success"></i>Step 3: Fill Booking Information
+                </h5>
+                <form id="final-booking-form">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small">Selected Hostel</label>
+                        <input type="text" id="display_hostel_name" class="form-control bg-light fw-bold" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small">Selected Room</label>
+                        <input type="text" id="display_room_no" class="form-control bg-light fw-bold text-primary" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small">Estimated Room Fee</label>
+                        <input type="text" id="display_room_fee" class="form-control bg-light fw-bold text-success" readonly>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted small">Requested Check-in Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted small">Stay Duration (Months)</label>
+                            <input type="number" class="form-control" min="1" max="12" placeholder="3" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn text-white w-100 py-2 fw-bold" style="background-color: #20c997;">
+                        <i class="fa-solid fa-circle-check me-1"></i> Confirm & Submit Application
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
